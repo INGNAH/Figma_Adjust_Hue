@@ -1,0 +1,18 @@
+{
+  "name": "图片色相调节",
+  "id": "1574fe4f-c9ae-4a18-af82-c300da049435",
+  "api": "1.0.0",
+  "main": "code.js",
+  "documentAccess": "dynamic-page",
+  "editorType": [
+    "figma"
+  ],
+  "isTool": true,
+  "relaunchButtons": [
+    {
+      "command": "1574fe4f-c9ae-4a18-af82-c300da049435",
+      "name": "图片色相调节"
+    }
+  ],
+  "ui": "ui.html"
+}

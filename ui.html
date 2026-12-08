@@ -1,0 +1,292 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;font:12px Inter,Arial,sans-serif;color:var(--figma-color-text,#eee);background:var(--figma-color-bg,#2c2c2c)}
+#plugin-root{display:flex;flex-direction:column;min-height:0}
+#plugin-root > fig-content{display:block!important;padding:0!important;flex:1;min-width:0}.content-inner{display:block;padding:16px;width:100%;min-width:0}#plugin-root > fig-footer{padding:12px 16px 16px!important;min-width:0}
+.heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font-weight:600}.version{font-size:10px;opacity:.5;font-weight:400}
+#preview-box{height:240px;border-radius:6px;overflow:hidden;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0/12px 12px}
+canvas{display:block;width:100%;height:240px;object-fit:contain}
+.control{display:grid;grid-template-columns:50px minmax(0,1fr) 52px;gap:12px;align-items:center;margin:18px 0}
+#hue{appearance:none;-webkit-appearance:none;width:100%;height:30px;margin:0;background:transparent;cursor:ew-resize;touch-action:none;outline:none}
+#hue::-webkit-slider-runnable-track{height:16px;background:var(--range-decoration,none) center/100% 100% no-repeat,var(--figma-color-bg-secondary,#383838);border:1px solid #606060;border-radius:20px}
+#hue::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin-top:-1px;border-radius:50%;background:var(--thumb-decoration,#fff);border:0;box-shadow:0 1px 3px #0005}
+#hue:focus-visible{outline:2px solid var(--figma-color-bg-brand,#0d99ff);outline-offset:2px;border-radius:12px}
+#hue-number{width:52px;height:28px;background:var(--figma-color-bg-secondary,#383838);color:inherit;border:1px solid transparent;border-radius:4px;text-align:center;font:inherit}
+#hue-number:focus{outline:1px solid var(--figma-color-bg-brand,#0d99ff)}
+.note{font-size:11px;line-height:1.7;opacity:.65;margin:0}
+fig-footer{display:block;padding:12px 16px 16px;border-top:1px solid var(--figma-color-border,#444);background:var(--figma-color-bg,#2c2c2c)}
+#status{margin:0 0 12px;line-height:18px;min-height:18px;overflow-wrap:anywhere;opacity:.7;font-size:11px}
+.actions{display:grid;grid-template-columns:1fr;gap:8px}
+.actions fig-button{width:100%;min-height:30px}
+
+.range-row{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:12px;margin:0 0 12px}
+#range-picker{position:relative;min-width:0}
+#range-trigger{font:inherit;color:inherit;width:100%;height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;background:transparent;border:1px solid #484848;border-radius:5px;cursor:pointer}
+#range-trigger:hover{background:#383838}#range-trigger:focus-visible{outline:2px solid #0d99ff}
+#range-menu{position:absolute;top:calc(100% + 5px);right:0;min-width:174px;width:100%;z-index:20;padding:6px;background:#222;border:1px solid #444;border-radius:9px;box-shadow:0 6px 20px #0006;color:#eee}
+#range-menu[hidden]{display:none}
+#range-menu button{position:relative;display:flex;align-items:center;justify-content:flex-start!important;gap:12px;width:100%;height:28px;padding:0 8px;border:0;border-radius:5px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;outline:none}
+#range-menu button:hover,#range-menu button:focus{background:#0d99ff;color:#fff}
+#range-menu .range-check{position:absolute;right:8px;width:12px;font-size:11px}#range-menu .range-dot{display:block;width:16px;height:16px;border-radius:4px;flex:0 0 16px}
+</style></head><body><div id="plugin-root"><fig-content><div class="content-inner">
+<div class="heading">图片色相调节<span class="version">修订 24 · 分色</span></div>
+<div class="range-row"><label id="range-label">颜色范围</label><div id="range-picker"><input id="color-range" type="hidden" value="0"><button id="range-trigger" type="button" aria-labelledby="range-label range-text" aria-haspopup="listbox" aria-expanded="false" aria-controls="range-menu"><span id="range-text">全图</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><div id="range-menu" role="listbox" aria-labelledby="range-label" hidden><button type="button" role="option" aria-selected="true" data-index="0" tabindex="-1"><span class="range-check">✓</span><span class="range-dot" style="background:#bdbdbd"></span>全图</button><button type="button" role="option" aria-selected="false" data-index="1" tabindex="-1"><span class="range-check"></span><span class="range-dot" style="background:#f35b61"></span>红色</button><button type="button" role="option" aria-selected="false" data-index="2" tabindex="-1"><span class="range-check"></span><span class="range-dot" style="background:#f3cf4a"></span>黄色</button><button type="button" role="option" aria-selected="false" data-index="3" tabindex="-1"><span class="range-check"></span><span class="range-dot" style="background:#65c581"></span>绿色</button><button type="button" role="option" aria-selected="false" data-index="4" tabindex="-1"><span class="range-check"></span><span class="range-dot" style="background:#53cbd4"></span>青色</button><button type="button" role="option" aria-selected="false" data-index="5" tabindex="-1"><span class="range-check"></span><span class="range-dot" style="background:#579cff"></span>蓝色</button><button type="button" role="option" aria-selected="false" data-index="6" tabindex="-1"><span class="range-check"></span><span class="range-dot" style="background:#d66ed6"></span>洋红</button></div></div></div><div id="preview-box"><canvas id="preview"></canvas></div>
+<div class="control"><label for="hue">色相</label><input id="hue" aria-label="色相偏移" type="range" min="-180" max="180" step="1" value="0"><input id="hue-number" aria-label="色相度数" type="number" min="-180" max="180" step="1" value="0"></div>
+
+</div></fig-content><fig-footer hidden style="display:none!important"><p id="status"></p></fig-footer></div>
+<script>
+(function () {
+function startHuePanel() {
+try {
+const $=id=>document.getElementById(id),post=m=>parent.postMessage({pluginMessage:m},'*');
+let source=null,token=0,busy=false,serial=0;
+let savedAngle="[0,0,0,0,0,0,0]",liveTimer=0,jobId=0,halted=false;
+let adjustments=[0,0,0,0,0,0,0],activeRange=0;
+function params(){return adjustments.slice()}
+function signature(){return JSON.stringify(adjustments)}
+const full=document.createElement('canvas'),small=document.createElement('canvas');
+function state(text){
+ const error=/失败|未保存|错误|不可用|请选择|没有|超过|已被|无效|未收到/.test(text);
+ $('status').textContent=error?text:'';
+ const footer=$('status').parentElement;
+ footer.hidden=!error;
+ footer.style.setProperty('display',error?'block':'none','important');
+}
+function enabled(){}
+function rotate(data,deg){
+ const d=data.data,values=Array.isArray(deg)?deg:[deg,0,0,0,0,0,0];
+ for(let i=0;i<d.length;i+=4){
+ let r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255,max=Math.max(r,g,b),min=Math.min(r,g,b),c=max-min;
+ if(!c)continue;
+ let h=(max===r?(g-b)/c+(g<b?6:0):max===g?(b-r)/c+2:(r-g)/c+4)/6;
+ let shift=values[0];
+ const original=h*360;
+ for(let k=1;k<=6;k++){
+ if(!values[k])continue;
+ const raw=Math.abs(original-(k-1)*60),dist=Math.min(raw,360-raw);
+ if(dist>=45)continue;
+ let weight=dist<=15?1:(45-dist)/30;
+ weight=weight*weight*(3-2*weight);
+ shift+=values[k]*weight;
+ }
+ h=((h+shift/360)%1+1)%1;
+ const x=c*(1-Math.abs((h*6)%2-1)); let a;
+ if(h<1/6)a=[c,x,0];else if(h<2/6)a=[x,c,0];else if(h<3/6)a=[0,c,x];else if(h<4/6)a=[0,x,c];else if(h<5/6)a=[x,0,c];else a=[c,0,x];
+ d[i]=Math.round((a[0]+min)*255);d[i+1]=Math.round((a[1]+min)*255);d[i+2]=Math.round((a[2]+min)*255);
+ }return data;
+}
+function degrees(){const v=Number($('hue').value);return Number.isFinite(v)?Math.max(-180,Math.min(180,v)):0}
+let previewFrame=0,settleTimer=0,dragging=false,lastAngle=NaN;
+const quick=document.createElement('canvas');
+let cachedFine=null,cachedQuick=null;
+function renderPreview(fine){
+ if(!source)return;
+ const src=small;
+ const cached=cachedFine;
+ if(!cached)return;
+ const c=$('preview');
+ if(c.width!==src.width)c.width=src.width;
+ if(c.height!==src.height)c.height=src.height;
+ const pixels=new ImageData(new Uint8ClampedArray(cached.data),src.width,src.height);
+ c.getContext('2d').putImageData(rotate(pixels,params()),0,0);
+}
+function paintRangeDecoration(){
+ const el=$('hue'),value=degrees(),width=Math.max(16,el.clientWidth-2);
+ const center=width/2,pos=7+(width-14)*(value+180)/360;
+ if(value===0){el.style.setProperty('--range-decoration','none');el.style.setProperty('--thumb-decoration','#fff');return;}
+ const x=Math.min(center,pos)-7,w=Math.abs(center-pos)+14;
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="14" viewBox="0 0 '+width+' 14"><rect x="'+x+'" y="0" width="'+w+'" height="14" rx="7" fill="#0d99ff"/><circle cx="'+center+'" cy="7" r="2" fill="white"/></svg>';
+ el.style.setProperty('--range-decoration','url("data:image/svg+xml,'+encodeURIComponent(svg)+'")');
+ el.style.setProperty('--thumb-decoration','radial-gradient(circle,#0d99ff 0 4px,#fff 4.5px)');
+}
+function preview(){
+ adjustments[activeRange]=degrees();
+ paintRangeDecoration();
+ queueLive();
+ if(previewFrame)return;
+ previewFrame=requestAnimationFrame(()=>{previewFrame=0;renderPreview(true)});
+}
+
+const menu=$('range-menu'),trigger=$('range-trigger'),picker=$('range-picker');
+const options=Array.from(menu.querySelectorAll('[role="option"]'));
+function closeMenu(focus){if(menu.hidden)return;menu.hidden=true;trigger.setAttribute('aria-expanded','false');if(focus)trigger.focus()}
+function openMenu(){menu.hidden=false;trigger.setAttribute('aria-expanded','true');options[activeRange].focus()}
+function selectRange(index){
+ $('color-range').value=String(index);
+ $('range-text').textContent=["全图","红色","黄色","绿色","青色","蓝色","洋红"][index];
+ options.forEach((option,i)=>{option.setAttribute('aria-selected',String(i===index));option.querySelector('.range-check').textContent=i===index?'✓':''});
+ $('color-range').dispatchEvent(new Event('change'));
+ closeMenu(true);
+}
+trigger.addEventListener('click',()=>{menu.hidden?openMenu():closeMenu(false)});
+trigger.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();openMenu()}});
+options.forEach((option,i)=>option.addEventListener('click',()=>selectRange(i)));
+menu.addEventListener('keydown',e=>{
+ const i=options.indexOf(document.activeElement);
+ if(e.key==='Escape'){e.preventDefault();closeMenu(true)}
+ else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();options[(i+(e.key==='ArrowDown'?1:6))%7].focus()}
+ else if(e.key==='Home'||e.key==='End'){e.preventDefault();options[e.key==='Home'?0:6].focus()}
+ else if(e.key==='Tab'){closeMenu(false)}
+});
+document.addEventListener('click',e=>{if(!menu.hidden&&!picker.contains(e.target))closeMenu(false)});
+picker.addEventListener('focusout',e=>{if(!picker.contains(e.relatedTarget))closeMenu(false)});
+
+$('color-range').value='0';
+$('color-range').addEventListener('change',()=>{
+ const next=Number($('color-range').value);
+ if(!Number.isInteger(next)||next<0||next>6)return;
+ activeRange=next;
+ $('hue').value=String(adjustments[next]);$('hue-number').value=String(adjustments[next]);
+ paintRangeDecoration();
+});
+
+const hueSlider=$('hue');
+let hueDrag=null;
+function updateHueDrag(e){
+ if(!hueDrag||e.pointerId!==hueDrag.id)return;
+ const ratio=(e.clientX-hueDrag.left-hueDrag.offset)/hueDrag.width;
+ const value=Math.round(Math.max(-180,Math.min(180,-180+ratio*360)));
+ if(Number(hueSlider.value)!==value){
+ hueSlider.value=String(value);
+ hueSlider.dispatchEvent(new Event('input',{bubbles:true}));
+ }
+}
+function endHueDrag(e){
+ if(!hueDrag||(e&&e.pointerId!==undefined&&e.pointerId!==hueDrag.id))return;
+ const id=hueDrag.id;hueDrag=null;
+ if(hueSlider.hasPointerCapture(id))hueSlider.releasePointerCapture(id);
+ hueSlider.dispatchEvent(new Event('change',{bubbles:true}));
+}
+hueSlider.addEventListener('pointerdown',e=>{
+ if(e.button!==0||hueDrag)return;
+ e.preventDefault();
+ const rect=hueSlider.getBoundingClientRect(),left=rect.left+8,width=Math.max(1,rect.width-16);
+ const center=left+(Number(hueSlider.value)+180)/360*width;
+ hueDrag={id:e.pointerId,left,width,offset:Math.abs(e.clientX-center)<=10?e.clientX-center:0};
+ hueSlider.focus({preventScroll:true});
+ hueSlider.setPointerCapture(e.pointerId);
+ updateHueDrag(e);
+});
+window.addEventListener('pointermove',e=>{
+ if(!hueDrag||e.pointerId!==hueDrag.id)return;
+ if(e.pointerType==='mouse'&&e.buttons===0){endHueDrag(e);return}
+ e.preventDefault();updateHueDrag(e);
+},{passive:false});
+window.addEventListener('pointerup',e=>{if(hueDrag&&e.pointerId===hueDrag.id){updateHueDrag(e);endHueDrag(e)}});
+window.addEventListener('pointercancel',endHueDrag);
+hueSlider.addEventListener('lostpointercapture',endHueDrag);
+window.addEventListener('blur',()=>endHueDrag());
+
+$('hue').addEventListener('input',()=>{$('hue-number').value=$('hue').value;preview()});
+$('hue').addEventListener('change',preview);
+$('hue-number').addEventListener('input',()=>{
+ const v=Number($('hue-number').value);
+ if($('hue-number').value!=='' && Number.isFinite(v)){
+ $('hue').value=String(Math.max(-180,Math.min(180,v)));preview();
+ }
+});
+$('hue-number').addEventListener('change',()=>{$('hue-number').value=String(degrees())});
+
+window.addEventListener('message',async e=>{
+ const m=e.data.pluginMessage;if(!m)return;
+ if(m.type==='clear'){serial++;jobId++;busy=false;halted=false;clearTimeout(liveTimer);liveTimer=0;source=null;enabled();state('正在读取选择…');$('preview').getContext('2d').clearRect(0,0, $('preview').width,$('preview').height);}
+ if(m.type==='error'){if(m.token && m.token!==token)return;busy=false;halted=true;enabled();state(m.text);}
+ if(m.type==='done'){if(m.token!==token)return;busy=false;savedAngle=JSON.stringify(m.angle);if(signature()!==savedAngle){queueLive()}else state('已保存 · 关闭后保留，下次打开继续调整');}
+ if(m.type==='image'){
+ const s=++serial;const url=URL.createObjectURL(new Blob([new Uint8Array(m.bytes)]));
+ try{
+ const img=new Image();img.src=url;await img.decode();if(s!==serial)return;
+ source=img;token=m.token;full.width=img.naturalWidth;full.height=img.naturalHeight;
+ const scale=Math.min(1,400/img.naturalWidth,300/img.naturalHeight);small.width=Math.max(1,Math.round(img.naturalWidth*scale));small.height=Math.max(1,Math.round(img.naturalHeight*scale));
+ small.getContext('2d').drawImage(img,0,0,small.width,small.height);
+ cachedFine=small.getContext('2d').getImageData(0,0,small.width,small.height);
+ const qs=Math.min(1,280/small.width,180/small.height);
+ quick.width=Math.max(1,Math.round(small.width*qs));quick.height=Math.max(1,Math.round(small.height*qs));
+ quick.getContext('2d').drawImage(small,0,0,quick.width,quick.height);
+ cachedQuick=quick.getContext('2d').getImageData(0,0,quick.width,quick.height);
+ adjustments=Array.isArray(m.ranges)&&m.ranges.length===7?m.ranges.slice():[Number.isFinite(m.angle)?m.angle:0,0,0,0,0,0,0];
+ savedAngle=signature();$('hue').value=String(adjustments[activeRange]);$('hue-number').value=String(adjustments[activeRange]);busy=false;enabled();preview();state('已保存 · 拖动即可更新画布');
+ }catch(err){state('图片解码失败：'+err);source=null;enabled()}finally{URL.revokeObjectURL(url)}
+ }
+});
+let workerUnavailable=false;
+async function rotateInWorker(pixels,angle){
+ const script=rotate.toString()+";onmessage=e=>{try{const d=new Uint8ClampedArray(e.data.buffer);rotate({data:d},e.data.angle);postMessage({buffer:d.buffer},[d.buffer]);}catch(error){postMessage({error:String(error)})}}";
+ const url=URL.createObjectURL(new Blob([script],{type:'text/javascript'}));
+ let worker;
+ try{
+ worker=new Worker(url);
+ const copy=pixels.data.slice();
+ return await new Promise((resolve,reject)=>{
+ const timer=setTimeout(()=>{reject(Error('处理超时'))},15000);
+ worker.onmessage=e=>{clearTimeout(timer);e.data.error?reject(Error(e.data.error)):resolve(new Uint8ClampedArray(e.data.buffer))};
+ worker.onerror=e=>{e.preventDefault();clearTimeout(timer);reject(Error(e.message||'后台处理不可用'))};
+ worker.postMessage({buffer:copy.buffer,angle},[copy.buffer]);
+ });
+ }finally{if(worker)worker.terminate();URL.revokeObjectURL(url)}
+}
+function queueLive(){
+ if(!source||halted||signature()===savedAngle)return;
+ state('正在更新画布…');
+ if(busy||liveTimer)return;
+ liveTimer=setTimeout(()=>{liveTimer=0;void flushLive()},60);
+}
+async function flushLive(){
+ if(!source||busy||halted||signature()===savedAngle)return;
+ busy=true;
+ const current=token,s=serial,id=++jobId,angle=params(),img=source;
+ try{
+ let bytes=new Uint8Array();
+ if(angle.some(v=>v!==0)){
+ const out=document.createElement('canvas');out.width=img.naturalWidth;out.height=img.naturalHeight;
+ const ctx=out.getContext('2d');ctx.drawImage(img,0,0);
+ const pixels=ctx.getImageData(0,0,out.width,out.height);
+ let processed=null;
+ if(typeof Worker!=='undefined' && !workerUnavailable){
+ try{
+ processed=await rotateInWorker(pixels,angle);
+ }catch(err){workerUnavailable=true;}
+ }
+ if(s!==serial||id!==jobId)return;
+ if(processed){pixels.data.set(processed);}
+ else{
+ // Yield only after a useful batch of work, not after every 32K pixels.
+ let sliceStart=performance.now();
+ for(let i=0;i<pixels.data.length;i+=131072){
+ rotate({data:pixels.data.subarray(i,Math.min(i+131072,pixels.data.length))},angle);
+ if(performance.now()-sliceStart>8){
+ await new Promise(r=>setTimeout(r,0));sliceStart=performance.now();
+ if(s!==serial||id!==jobId)return;
+ }
+ }
+ }
+ ctx.putImageData(pixels,0,0);
+ const blob=await new Promise(r=>out.toBlob(r,'image/png'));
+ if(!blob)throw Error('图片编码失败');
+ bytes=new Uint8Array(await blob.arrayBuffer());
+ }
+ if(s!==serial||id!==jobId)return;
+ if(JSON.stringify(angle)!==signature()){busy=false;queueLive();return;}
+ post({type:'apply',token:current,bytes,angle});
+ }catch(err){if(id===jobId){busy=false;halted=true;state('未保存：'+String(err))}}
+}
+
+let received=false;
+window.addEventListener('message',e=>{if(['clear','image','error','done'].includes(e.data.pluginMessage?.type))received=true});
+const retry=setInterval(()=>{if(received){clearInterval(retry);return}post({type:'ready'})},700);
+new ResizeObserver(()=>{post({type:'resize',height:Math.ceil($('plugin-root').getBoundingClientRect().height)})}).observe($('plugin-root'));
+state('正在连接 Figma…');
+setTimeout(()=>{if(!received)state('未收到 Figma 响应：请打开插件控制台查看错误')},6000);
+window.addEventListener('error',e=>state('界面错误：'+e.message));
+post({type:'ready'});
+} catch (error) {
+var statusNode = document.getElementById('status');
+if(statusNode) statusNode.textContent = '启动失败：' + String(error);
+}
+}
+if(document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', startHuePanel, {once:true});
+} else { startHuePanel(); }
+})();
+</script></body></html>
+
+
